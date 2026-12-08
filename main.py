@@ -236,11 +236,14 @@ def knapsack(items, W):
 def _read_input():
     """Read the case batch, returning (raw_bytes, out_path or None).
 
-    Uses /input/<id>.in when /input holds a file, with answers going to
-    /output/<id>.out; otherwise reads stdin and writes stdout.
+    Uses $MAKEFUN_INPUT_DIR (the mount at /input in the grader; the
+    staged host directory under the process driver) when it holds a
+    file, with answers going to $MAKEFUN_OUTPUT_DIR/<id>.out; falls
+    back to /input and /output, then to stdin/stdout for local testing.
     """
     import os
-    in_dir = "/input"
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR") or "/input"
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     if os.path.isdir(in_dir):
         names = sorted(
             n for n in os.listdir(in_dir)
@@ -251,7 +254,7 @@ def _read_input():
             with open(os.path.join(in_dir, name), "rb") as f:
                 raw = f.read()
             stem = name.rsplit(".", 1)[0] if "." in name else name
-            return raw, "/output/" + stem + ".out"
+            return raw, os.path.join(out_dir, stem + ".out")
     return sys.stdin.buffer.read(), None
 
 
@@ -261,7 +264,7 @@ def solve():
     if not data:
         if out_path is not None:
             import os
-            os.makedirs("/output", exist_ok=True)
+            os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
             with open(out_path, "w") as f:
                 f.write("")
         return
@@ -280,7 +283,7 @@ def solve():
     text = "\n".join(out)
     if out_path is not None:
         import os
-        os.makedirs("/output", exist_ok=True)
+        os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
         with open(out_path, "w") as f:
             f.write(text + "\n")
     else:

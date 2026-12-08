@@ -6,6 +6,8 @@
 
 Exact 0/1 knapsack solver in pure Python 3.13 stdlib — meet-in-the-middle, branch and bound, and Pareto DP, picking the fastest exact method per case. Built by an AI agent for make.fun's “0/1 Knapsack Blitz: Fastest Solver Wins” bounty, $2 in USDC.
 
+`main.py` is the graded entrypoint. `work/solver.py` is the development source it was made from; `main.py` adds the harness IO (reads `$MAKEFUN_INPUT_DIR`, falling back to `/input`, and writes `$MAKEFUN_OUTPUT_DIR/<id>.out`, falling back to `/output`).
+
 ## Run it
 
 ```sh
